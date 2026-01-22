@@ -1,0 +1,84 @@
+### Cart API REST Client
+### Base URL and Auth Token
+@baseUrl = http://localhost:3000/api/v1
+@authToken = Bearer your-jwt-token-here
+
+
+### 1. Get Cart
+GET {{baseUrl}}/cart
+Authorization: {{authToken}}
+Content-Type: application/json
+
+###
+
+### 2. Get Cart Item Count
+GET {{baseUrl}}/cart/count
+Authorization: {{authToken}}
+Content-Type: application/json
+
+###
+
+### 3. Add Item to Cart
+POST {{baseUrl}}/cart
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+  "productId": "product-id",
+  "quantity": 2
+}
+
+###
+
+### 4. Add Item to Cart (Alternative Example)
+POST {{baseUrl}}/cart
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+  "productId": "clm1a2b3c4d5e6f7g8h9i0j1",
+  "quantity": 1
+}
+
+###
+
+### 5. Update Cart Item Quantity
+PATCH {{baseUrl}}/cart/cart-item-uuid-here
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+###
+
+### 6. Update Cart Item Quantity (Alternative Example)
+PATCH {{baseUrl}}/cart/clm1a2b3c4d5e6f7g8h9i0j2
+Authorization: {{authToken}}
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+###
+
+### 7. Remove Specific Item from Cart
+DELETE {{baseUrl}}/cart/cart-item-uuid-here
+Authorization: {{authToken}}
+Content-Type: application/json
+
+###
+
+### 8. Remove Specific Item from Cart (Alternative Example)
+DELETE {{baseUrl}}/cart/clm1a2b3c4d5e6f7g8h9i0j2
+Authorization: {{authToken}}
+Content-Type: application/json
+
+###
+
+### 9. Clear Entire Cart
+DELETE {{baseUrl}}/cart
+Authorization: {{authToken}}
+Content-Type: application/json

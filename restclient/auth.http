@@ -1,0 +1,89 @@
+### Authentication API REST Client
+### Base URL
+@baseUrl = http://localhost:3000/api/v1
+@email = test@example.com
+@password = SecurePassword123!
+@adminEmail = admin@example.com
+@adminPassword = AdminPassword123!
+
+### 1. Register New Customer User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "customer@example.com",
+  "password": "CustomerPass123!",
+  "firstName": "John",
+  "lastName": "Doe",
+  "role": "CUSTOMER"
+}
+
+###
+
+### 2. Register New Admin User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}",
+  "firstName": "Admin",
+  "lastName": "User",
+  "role": "ADMIN"
+}
+
+###
+
+### 3. Register User Without Role (Defaults to CUSTOMER)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "firstName": "Jane",
+  "lastName": "Smith"
+}
+
+###
+
+### 4. Login Customer User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+### 5. Login Admin User
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+###
+
+### 6. Forgot Password Request
+POST {{baseUrl}}/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+###
+
+### 7. Reset Password (Use token from forgot password)
+POST {{baseUrl}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "your-reset-token-here",
+  "newPassword": "NewSecurePassword123!"
+}

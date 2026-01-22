@@ -1,0 +1,81 @@
+### Users API REST Client
+### Base URL and Auth Token
+@baseUrl = http://localhost:3000/api/v1
+@adminToken = your_admin_jwt_token_here
+@userId = user-id-to-test-with
+
+### You need to login as an admin user first and use the access_token
+
+### 1. Get All Users (Admin Only)
+GET {{baseUrl}}/users
+Authorization: Bearer {{adminToken}}
+
+###
+### 5. Get User by ID (Admin Only)
+GET {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+
+###
+
+### 6. Update User (Admin Only)
+PATCH {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "firstName": "Updated First Name",
+  "lastName": "Updated Last Name",
+  "role": "CUSTOMER"
+}
+
+###
+
+### 7. Deactivate User (Admin Only - Soft Delete)
+DELETE {{baseUrl}}/users/{{userId}}
+Authorization: Bearer {{adminToken}}
+
+
+### Update User Role to Admin
+PATCH {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "role": "ADMIN"
+}
+
+###
+
+### Update User Role to Customer
+PATCH {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "role": "CUSTOMER"
+}
+
+###
+
+### Update user
+PATCH {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "firstName": "John",
+  "lastName": "Updated",
+  "role": "CUSTOMER",
+  "isActive": true
+}
+
+###
+
+### Reactivate User
+PATCH {{baseUrl}}/users/{{userId}}
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "isActive": true
+}

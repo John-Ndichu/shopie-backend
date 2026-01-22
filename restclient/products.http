@@ -1,0 +1,243 @@
+### Products API REST Client
+### Base URL
+@baseUrl = http://localhost:3000/api/v1
+@authToken = your_jwt_token_here
+
+### 1. Create Product (Admin Only)
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Wireless Bluetooth Headphones",
+  "description": "High-quality wireless headphones with noise cancellation",
+  "price": 199.99,
+  "stockQuantity": 50,
+  "imageUrl": "https://example.com/headphones.jpg",
+  "tags": ["electronics", "audio", "wireless"]
+}
+
+###
+
+### 2. Get All Products (Public - with pagination)
+GET {{baseUrl}}/products
+
+###
+
+### 3. Get All Products with Query Parameters
+GET {{baseUrl}}/products?page=1&limit=5&sortBy=price&sortOrder=asc&minPrice=50&maxPrice=500&inStock=true&search=headphones
+
+###
+
+### 4. Search Products (Public)
+GET {{baseUrl}}/products/search?q=wireless&limit=10
+
+###
+
+### 5. Get Product by ID (Public)
+GET {{baseUrl}}/products/product-id-here
+
+###
+
+### 6. Update Product (Admin Only)
+PATCH {{baseUrl}}/products/product-id-here
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Premium Wireless Bluetooth Headphones",
+  "price": 249.99,
+  "stockQuantity": 45,
+  "description": "Premium high-quality wireless headphones with advanced noise cancellation"
+}
+
+###
+
+### 7. Delete Product (Admin Only - Soft Delete)
+DELETE {{baseUrl}}/products/product-id-here
+Authorization: Bearer {{authToken}}
+
+###
+
+### === Sample Test Data for Different Scenarios ===
+
+### Create Electronics Product
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Gaming Mechanical Keyboard",
+  "description": "RGB backlit mechanical gaming keyboard with blue switches",
+  "price": 149.99,
+  "stockQuantity": 30,
+  "imageUrl": "https://example.com/keyboard.jpg",
+  "tags": ["gaming", "electronics", "keyboard"]
+}
+
+###
+
+### Create Clothing Product
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Cotton T-Shirt",
+  "description": "100% organic cotton t-shirt available in multiple colors",
+  "price": 29.99,
+  "stockQuantity": 100,
+  "imageUrl": "https://example.com/tshirt.jpg",
+  "tags": ["clothing", "cotton", "casual"]
+}
+
+###
+
+### Create Out of Stock Product
+POST {{baseUrl}}/products
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Limited Edition Sneakers",
+  "description": "Exclusive limited edition sneakers - collector's item",
+  "price": 299.99,
+  "stockQuantity": 0,
+  "imageUrl": "https://example.com/sneakers.jpg",
+  "tags": ["shoes", "limited", "fashion"]
+}
+
+###
+
+### === Query Examples ===
+
+### Get Products - Page 2
+GET {{baseUrl}}/products?page=2&limit=10
+
+###
+
+### Get Products - Sort by Price (Low to High)
+GET {{baseUrl}}/products?sortBy=price&sortOrder=asc
+
+###
+
+### Get Products - Sort by Name (A to Z)
+GET {{baseUrl}}/products?sortBy=name&sortOrder=asc
+
+###
+
+### Get Products - Price Range Filter
+GET {{baseUrl}}/products?minPrice=100&maxPrice=200
+
+###
+
+### Get Products - Only In Stock
+GET {{baseUrl}}/products?inStock=true
+
+###
+
+### Get Products - Only Out of Stock
+GET {{baseUrl}}/products?inStock=false
+
+###
+
+### Get Products - Search by Name/Description
+GET {{baseUrl}}/products?search=gaming
+
+###
+
+### Get Products - Complex Query (Multiple Filters)
+GET {{baseUrl}}/products?page=1&limit=5&minPrice=50&maxPrice=300&inStock=true&sortBy=price&sortOrder=desc&search=wireless
+
+###
+
+### === Search Examples ===
+
+### Search for Electronics
+GET {{baseUrl}}/products/search?q=electronics&limit=15
+
+###
+
+### Search for Gaming Products
+GET {{baseUrl}}/products/search?q=gaming
+
+###
+
+### Search for Clothing
+GET {{baseUrl}}/products/search?q=shirt&limit=5
+
+###
+
+### === Update Examples ===
+
+### Update Product Price Only
+PATCH {{baseUrl}}/products/product-id-here
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "price": 179.99
+}
+
+###
+
+### Update Product Stock Only
+PATCH {{baseUrl}}/products/product-id-here
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "stockQuantity": 75
+}
+
+###
+
+### Update Product Name and Description
+PATCH {{baseUrl}}/products/product-id-here
+Content-Type: application/json
+Authorization: Bearer {{authToken}}
+
+{
+  "name": "Updated Product Name",
+  "description": "Updated product description with more details"
+}
+
+###
+
+### === Error Testing ===
+
+### Test Invalid Product ID
+GET {{baseUrl}}/products/invalid-id
+
+###
+
+### Test Empty Search Term
+GET {{baseUrl}}/products/search?q=
+
+###
+
+### Test Create Product Without Auth (Should Fail)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "Test Product",
+  "description": "This should fail without authentication",
+  "price": 99.99,
+  "stockQuantity": 10
+}
+
+###
+
+### Test Update Product Without Auth (Should Fail)
+PATCH {{baseUrl}}/products/product-id-here
+Content-Type: application/json
+
+{
+  "name": "This should fail"
+}
+
+###
+
+### Test Delete Product Without Auth (Should Fail)
+DELETE {{baseUrl}}/products/product-id-here
